@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corrente Cinética — Arena de Física &amp; Neon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD Top -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="stat-group">
+          <span class="label">INTEGRIDADE</span>
+          <div id="hp-bar" class="hp-pips"></div>
+        </div>
+        <div class="stat-group">
+          <span class="label">VÓRTICE [E / Botão Dir.]</span>
+          <div class="bar-track">
+            <div id="vortex-fill" class="bar-fill vortex"></div>
+          </div>
+        </div>
+        <div class="cooldowns">
+          <div class="cd-pill" id="cd-whip">
+            <span class="key">CLIQUE ESQ</span>
+            <span class="cd-name">Estalo</span>
+            <div class="cd-bar"><div id="whip-fill"></div></div>
+          </div>
+          <div class="cd-pill" id="cd-dash">
+            <span class="key">ESPAÇO</span>
+            <span class="cd-name">Dash</span>
+            <div class="cd-bar"><div id="dash-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="wave-badge">
+          <span id="wave-label">ONDA 1</span>
+          <span id="enemies-left">12 restantes</span>
+        </div>
+        <div id="boss-hud" class="hidden">
+          <span id="boss-name">COLOSSO DO NÚCLEO</span>
+          <div class="boss-track"><div id="boss-hp-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="score-box">
+          <span class="label">PONTUAÇÃO</span>
+          <span id="score-val">0</span>
+        </div>
+        <div id="combo-box" class="combo-box">
+          <span id="combo-val">x1.0</span>
+          <span class="combo-tag">COMBO</span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-mute" class="icon-btn" title="Som (M)">🔊</button>
+          <button id="btn-pause" class="icon-btn" title="Pausar (P)">⏸</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Upgrades Strip -->
+    <div id="upgrades-strip" class="hidden"></div>
+
+    <!-- Start Overlay -->
+    <div id="start-screen" class="overlay">
+      <div class="panel hero-panel">
+        <div class="badge-top">ARENA ROGUELITE DE FÍSICA</div>
+        <h1>CORRENTE <span>CINÉTICA</span></h1>
+        <p class="subtitle">
+          Gire, estale e arremesse sua esfera de plasma presa por uma corrente elástica.
+          Quanto maior a velocidade do impacto, maior o dano crítico!
+        </p>
+
+        <div class="controls-grid">
+          <div class="control-card">
+            <div class="ctrl-keys">W A S D / Setas</div>
+            <div class="ctrl-desc">Mover nave e gerar impulso orbital</div>
+          </div>
+          <div class="control-card">
+            <div class="ctrl-keys">Clique Esquerdo</div>
+            <div class="ctrl-desc"><strong>Estalo Magnético</strong> — puxa a esfera rumo ao cursor</div>
+          </div>
+          <div class="control-card">
+            <div class="ctrl-keys">Espaço</div>
+            <div class="ctrl-desc"><strong>Dash Cinético</strong> — esquiva com invulnerabilidade</div>
+          </div>
+          <div class="control-card">
+            <div class="ctrl-keys">E / Clique Direito</div>
+            <div class="ctrl-desc"><strong>Vórtice</strong> — suga inimigos quando carregado</div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <button id="btn-start" class="primary-btn">INICIAR PARTIDA</button>
+          <div class="best-score-tag">Recorde: <span id="menu-best">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upgrade Draft Overlay -->
+    <div id="upgrade-screen" class="overlay hidden">
+      <div class="panel upgrade-panel">
+        <div class="badge-top">ONDA CONCLUÍDA</div>
+        <h2>ESCOLHA UMA MELHORIA</h2>
+        <p class="subtitle">Evolua sua corrente e desbloqueie sinergias devastadoras</p>
+        <div id="upgrade-cards" class="cards-grid"></div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel small-panel">
+        <h2>JOGO PAUSADO</h2>
+        <p class="subtitle">Respire fundo antes do próximo impacto.</p>
+        <div class="btn-row">
+          <button id="btn-resume" class="primary-btn">CONTINUAR</button>
+          <button id="btn-restart-pause" class="secondary-btn">REINICIAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="panel small-panel">
+        <div class="badge-top danger">NÚCLEO DESTRUÍDO</div>
+        <h2>FIM DE JOGO</h2>
+        <div class="summary-stats">
+          <div><span>Pontuação</span><strong id="final-score">0</strong></div>
+          <div><span>Onda Alcançada</span><strong id="final-wave">1</strong></div>
+          <div><span>Maior Combo</span><strong id="final-combo">x1.0</strong></div>
+          <div><span>Recorde</span><strong id="final-best">0</strong></div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-retry" class="primary-btn">JOGAR NOVAMENTE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="audio.js"></script>
+  <script defer src="game.js"></script>
+</body>
+</html>
